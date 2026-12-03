@@ -469,7 +469,7 @@ const SpiderApp: React.FC = () => {
 
         {/* Requests Feed */}
         <div className="mt-6">
-          <p className="mb-3 text-[11px] text-spider-muted">
+          <p className="mb-3 text-[11px] text-black">
             Showing {filteredRequests.length} matches among {requests.length} loaded requests. Search, filters, and sorting apply to loaded requests.
           </p>
           {loading ? (
@@ -572,12 +572,12 @@ const SpiderApp: React.FC = () => {
               </div>
               <div>
                 <p className="text-sm font-black tracking-tight text-spider-text">Hanuman</p>
-                <p className="text-[11px] text-spider-muted">A little help goes a long way.</p>
+                <p className="text-[11px] text-black">A little help goes a long way.</p>
               </div>
             </div>
             <div>
-              <h2 className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-spider-muted">How it works</h2>
-              <ol className="relative grid gap-1.5 text-[11px] text-spider-muted sm:grid-cols-3 sm:gap-2">
+              <h2 className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-black">How it works</h2>
+              <ol className="relative grid gap-1.5 text-[11px] text-black sm:grid-cols-3 sm:gap-2">
                 <span aria-hidden="true" className="absolute bottom-4 left-4 top-4 border-l border-dashed border-spider-primary/30 sm:bottom-auto sm:left-[16.66%] sm:right-[16.66%] sm:top-3.5 sm:border-l-0 sm:border-t" />
                 <li className="relative z-10 flex items-center gap-2 rounded-lg border border-spider-border/70 bg-white/90 px-2.5 py-2 shadow-xs">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-spider-border bg-spider-lavender text-[11px] font-black text-spider-deep">1</span>
@@ -594,32 +594,34 @@ const SpiderApp: React.FC = () => {
               </ol>
             </div>
             <div className="md:col-span-2 xl:col-span-1">
-              <h2 className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-spider-muted">Get the app</h2>
+              <h2 className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-black">Get the app</h2>
               <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
-                <button
-                  type="button"
-                  disabled
-                  aria-label="Android app on Google Play, coming soon"
-                  className="flex items-center gap-2.5 rounded-xl border border-spider-border bg-white px-3 py-2 text-left opacity-80"
+                <a
+                  href="https://play.google.com/store"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Browse Google Play"
+                  className="flex items-center gap-2.5 rounded-xl border border-spider-border bg-white px-3 py-2 text-left transition-colors hover:border-spider-primary"
                 >
                   <Smartphone className="h-5 w-5 shrink-0 text-spider-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-bold text-spider-text">Android</span>
-                    <span className="block text-[10px] text-spider-muted">Google Play · Coming soon</span>
+                    <span className="block text-[10px] text-black">Browse Google Play</span>
                   </span>
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  aria-label="iPhone app on the App Store, coming soon"
-                  className="flex items-center gap-2.5 rounded-xl border border-spider-border bg-white px-3 py-2 text-left opacity-80"
+                </a>
+                <a
+                  href="https://www.apple.com/app-store/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Browse the App Store"
+                  className="flex items-center gap-2.5 rounded-xl border border-spider-border bg-white px-3 py-2 text-left transition-colors hover:border-spider-primary"
                 >
                   <Apple className="h-5 w-5 shrink-0 text-spider-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-bold text-spider-text">iPhone</span>
-                    <span className="block text-[10px] text-spider-muted">App Store · Coming soon</span>
+                    <span className="block text-[10px] text-black">Browse the App Store</span>
                   </span>
-                </button>
+                </a>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-spider-border/60 pt-3 md:col-span-2 xl:col-span-3">
@@ -645,13 +647,13 @@ const SpiderApp: React.FC = () => {
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 title="Back to the top"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-spider-muted transition-colors hover:text-spider-text"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-black transition-colors hover:text-spider-text"
               >
                 Back to top <ArrowUp className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
-          <div className="flex flex-col gap-1 border-t border-spider-border/60 py-2.5 text-[10px] text-spider-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 border-t border-spider-border/60 py-2.5 text-[10px] text-black sm:flex-row sm:items-center sm:justify-between">
             <p>© {CURRENT_YEAR} Hanuman Marketplace</p>
             <p className="font-medium">Made for Indians <span className="mx-1.5 text-spider-border">•</span> Developed by Kannadiga</p>
           </div>

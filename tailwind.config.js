@@ -18,7 +18,7 @@ export default {
           elevated:  '#FFFFFF',
           border:    '#E9DDF7',
           text:      '#2E2438',
-          muted:     '#6B6275',
+          muted:     '#111827',
           subtle:    '#958BA3',
           success:   '#22C55E',
           danger:    '#EF4444',

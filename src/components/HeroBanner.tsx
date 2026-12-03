@@ -38,11 +38,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <span className="gradient-text">Find your Hanuman.</span>
             </h1>
 
-            <p className="mt-4 text-base text-spider-muted leading-relaxed max-w-lg">
+            <p className="mt-4 text-base text-black leading-relaxed max-w-lg">
               Post a task, get offers, and connect with your match in Hanuman.
             </p>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 text-xs font-semibold text-spider-muted sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3 text-xs font-semibold text-black sm:grid-cols-2">
               <span className="flex items-center gap-1.5">
                 <PhoneCall className="h-4 w-4 text-emerald-600" />
                 Private calls. Real connections.
@@ -74,7 +74,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           <div className="lg:shrink-0 w-full lg:w-auto">
             <div className="bg-spider-elevated border border-spider-border rounded-2xl p-5 space-y-3 max-w-sm">
               <div>
-                <p className="text-xs font-bold text-spider-muted uppercase tracking-wider mb-1">Ready to get help?</p>
+                <p className="text-xs font-bold text-black uppercase tracking-wider mb-1">Ready to get help?</p>
                 <p className="text-spider-text font-bold text-sm">Post your task in seconds. Free to post, pay only when connected.</p>
               </div>
               <button
@@ -101,12 +101,12 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 <AlertTriangle className="h-4 w-4" />
                 {isTriggeringSOS ? 'Sending SOS...' : canTriggerSOS ? 'Trigger SOS' : 'Sign in to trigger SOS'}
               </button>
-              <p className="text-center text-[11px] text-spider-muted">
+              <p className="text-center text-[11px] text-black">
                 Notify nearby opted-in people using your saved SOS settings.
               </p>
               <div className="flex items-center justify-center gap-3 border-t border-spider-border/60 pt-3 text-center">
                 <HeartHandshake className="h-5 w-5 shrink-0 text-spider-primary" />
-                <p className="text-[11px] text-spider-muted">
+                <p className="text-[11px] text-black">
                   Ask for help or lend a hand in your community
                 </p>
               </div>

@@ -93,7 +93,7 @@ export const ProfileSafetySettings: React.FC = () => {
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" />
         <div>
           <h3 id="profile-safety-heading" className="text-sm font-extrabold text-rose-800">Safety & SOS alerts</h3>
-          <p className="mt-1 text-[11px] leading-relaxed text-spider-muted">
+          <p className="mt-1 text-[11px] leading-relaxed text-black">
             Choose the maximum distance and number of nearby people to notify when you trigger SOS. Delivery is limited to opted-in users and is not guaranteed.
           </p>
         </div>
@@ -161,7 +161,7 @@ export const ProfileSafetySettings: React.FC = () => {
       {loading && <p className="mt-2 text-[11px] text-spider-muted">Loading safety settings...</p>}
       {error && <p role="alert" className="mt-2 text-[11px] font-medium text-red-700">{error}</p>}
       {!backendConfigured && <p className="mt-2 text-[11px] font-medium text-amber-800">Push alerts require Firebase Cloud Functions and Firebase Cloud Messaging setup. Preferences are saved on this browser in demo mode.</p>}
-      <p className="mt-3 text-[10px] leading-relaxed text-spider-muted">
+      <p className="mt-3 text-[10px] leading-relaxed text-black">
         Enabling alerts stores your approximate location on this browser until you disable them. Your selected radius and limit apply only to SOS alerts you send.
       </p>
     </section>
