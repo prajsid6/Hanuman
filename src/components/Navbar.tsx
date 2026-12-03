@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { AccountDetailsModal } from './AccountDetailsModal';
 import {
-  ChevronDown, LogOut, Shield, ContactRound
+  ChevronDown, LogOut, Shield, ContactRound, Handshake
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Logo */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-xl bg-spider-primary flex items-center justify-center shadow-yellow-glow">
-              <span className="text-black text-lg font-black">🕷</span>
+              <Handshake className="w-5 h-5 text-black" strokeWidth={2.4} />
             </div>
             <div>
               <span className="text-xl font-black tracking-tight text-spider-text">Hanuman</span>
