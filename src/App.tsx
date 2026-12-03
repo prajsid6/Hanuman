@@ -18,7 +18,7 @@ import { triggerSafetySOS } from './services/safetyAlertService';
 import { FeatureSuggestionModal } from './components/FeatureSuggestionModal';
 import { ReportIssueModal } from './components/ReportIssueModal';
 import { MarketplaceSubscriptionGate } from './components/MarketplaceSubscriptionGate';
-import { Handshake } from 'lucide-react';
+import { Apple, Handshake, Smartphone } from 'lucide-react';
 import type { CapturedLocation } from './lib/geolocation';
 import {
   Plus,
@@ -565,7 +565,7 @@ const SpiderApp: React.FC = () => {
       {/* Footer */}
       <footer className="mt-auto border-t-2 border-spider-primary/50 bg-gradient-to-b from-white to-spider-surface">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-4 py-4 md:grid-cols-[minmax(190px,0.8fr)_2fr] md:items-center">
+          <div className="grid gap-4 py-4 md:grid-cols-[minmax(190px,0.8fr)_2fr] md:items-center xl:grid-cols-[minmax(190px,0.8fr)_2fr_minmax(190px,0.9fr)]">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-spider-border bg-spider-lavender">
                 <Handshake className="h-5 w-5 text-spider-deep" strokeWidth={2.2} aria-hidden="true" />
@@ -593,7 +593,36 @@ const SpiderApp: React.FC = () => {
                 </li>
               </ol>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-spider-border/60 pt-3 md:col-span-2">
+            <div className="md:col-span-2 xl:col-span-1">
+              <h2 className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-spider-muted">Get the app</h2>
+              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
+                <button
+                  type="button"
+                  disabled
+                  aria-label="Android app on Google Play, coming soon"
+                  className="flex items-center gap-2.5 rounded-xl border border-spider-border bg-white px-3 py-2 text-left opacity-80"
+                >
+                  <Smartphone className="h-5 w-5 shrink-0 text-spider-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-bold text-spider-text">Android</span>
+                    <span className="block text-[10px] text-spider-muted">Google Play · Coming soon</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  disabled
+                  aria-label="iPhone app on the App Store, coming soon"
+                  className="flex items-center gap-2.5 rounded-xl border border-spider-border bg-white px-3 py-2 text-left opacity-80"
+                >
+                  <Apple className="h-5 w-5 shrink-0 text-spider-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-bold text-spider-text">iPhone</span>
+                    <span className="block text-[10px] text-spider-muted">App Store · Coming soon</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-spider-border/60 pt-3 md:col-span-2 xl:col-span-3">
               <div className="flex flex-col items-start gap-2">
                 <button
                   type="button"
