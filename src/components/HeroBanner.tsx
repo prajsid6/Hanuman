@@ -44,7 +44,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
             <div className="mt-5 grid grid-cols-1 gap-3 text-xs font-semibold text-spider-muted sm:grid-cols-2">
               <span className="flex items-center gap-1.5">
-                <PhoneCall className="h-4 w-4 text-emerald-400" />
+                <PhoneCall className="h-4 w-4 text-emerald-600" />
                 Private calls. Real connections.
               </span>
               <span className="flex items-center gap-1.5">
@@ -60,7 +60,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 Your skills. Your earnings.
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                <ShieldCheck className="h-4 w-4 text-emerald-600" />
                 Safer support, when it matters.
               </span>
               <span className="flex items-center gap-1.5">
@@ -88,7 +88,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <button
                 onClick={onRequestHelp}
                 title="Create a help request"
-                className="w-full btn-primary py-3 text-sm font-black tracking-wide shadow-yellow-glow"
+                className="w-full btn-primary py-3 text-sm font-black tracking-wide shadow-purple-glow"
               >
                 + Post a Help Request
               </button>

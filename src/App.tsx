@@ -580,15 +580,15 @@ const SpiderApp: React.FC = () => {
               <ol className="relative grid gap-1.5 text-[11px] text-spider-muted sm:grid-cols-3 sm:gap-2">
                 <span aria-hidden="true" className="absolute bottom-4 left-4 top-4 border-l border-dashed border-spider-primary/30 sm:bottom-auto sm:left-[16.66%] sm:right-[16.66%] sm:top-3.5 sm:border-l-0 sm:border-t" />
                 <li className="relative z-10 flex items-center gap-2 rounded-lg border border-spider-border/70 bg-white/90 px-2.5 py-2 shadow-xs">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white bg-spider-primary text-[11px] font-black text-spider-text shadow-yellow-glow">1</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-spider-border bg-spider-lavender text-[11px] font-black text-spider-deep">1</span>
                   <span className="leading-snug">Post a task with your budget</span>
                 </li>
                 <li className="relative z-10 flex items-center gap-2 rounded-lg border border-spider-border/70 bg-white/90 px-2.5 py-2 shadow-xs">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white bg-spider-primary text-[11px] font-black text-spider-text shadow-yellow-glow">2</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-spider-border bg-spider-lavender text-[11px] font-black text-spider-deep">2</span>
                   <span className="leading-snug">Choose an offer that works for you</span>
                 </li>
                 <li className="relative z-10 flex items-center gap-2 rounded-lg border border-spider-border/70 bg-white/90 px-2.5 py-2 shadow-xs">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white bg-spider-primary text-[11px] font-black text-spider-text shadow-yellow-glow">3</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-spider-border bg-spider-lavender text-[11px] font-black text-spider-deep">3</span>
                   <span className="leading-snug">Connect privately and get it done</span>
                 </li>
               </ol>

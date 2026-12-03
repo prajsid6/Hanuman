@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   title="Open your account menu"
                   className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl border border-spider-border bg-spider-elevated hover:border-spider-primary/40 transition-all"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-spider-primary flex items-center justify-center text-black text-xs font-black">
+                  <div className="w-7 h-7 rounded-lg border border-spider-border bg-spider-lavender flex items-center justify-center text-spider-deep text-xs font-black">
                     {currentUser.name.charAt(0).toUpperCase()}
                   </div>
                   <span className="hidden md:block text-xs font-bold text-spider-text max-w-[90px] truncate">
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {/* Profile header */}
                     <div className="px-4 py-3 border-b border-spider-border/50">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-spider-primary flex items-center justify-center text-black text-sm font-black shadow-yellow-glow">
+                        <div className="w-10 h-10 rounded-xl border border-spider-border bg-spider-lavender flex items-center justify-center text-spider-deep text-sm font-black">
                           {currentUser.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
                       </div>
                       <div className="mt-2 flex items-center gap-1.5 text-[11px] text-spider-muted">
-                        <Shield className="w-3 h-3 text-emerald-400" />
+                        <Shield className="w-3 h-3 text-emerald-600" />
                         <span className="font-mono">{currentUser.mobile_number || currentUser.email || 'Email sign-in'}</span>
                       </div>
                     </div>
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           });
                         }}
                         title="Sign out of your account"
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/10 rounded-xl transition-colors"
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-xl transition-colors"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                         Sign Out

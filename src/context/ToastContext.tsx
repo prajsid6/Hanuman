@@ -37,13 +37,13 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {/* Toast Notification Container */}
       <div className="fixed bottom-4 left-0 right-0 z-50 mx-auto flex w-full max-w-sm flex-col gap-2 px-4 pointer-events-none sm:bottom-5 sm:left-auto sm:right-5 sm:mx-0">
         {toasts.map((toast) => {
-          let bgClass = 'bg-slate-900 text-white border-slate-700';
+          let bgClass = 'bg-white text-spider-text border-spider-border';
           let Icon = Info;
           if (toast.type === 'success') {
-            bgClass = 'bg-emerald-900 text-emerald-100 border-emerald-700';
+            bgClass = 'bg-emerald-50 text-emerald-800 border-emerald-200';
             Icon = CheckCircle2;
           } else if (toast.type === 'error') {
-            bgClass = 'bg-rose-950 text-rose-100 border-rose-800';
+            bgClass = 'bg-rose-50 text-rose-800 border-rose-200';
             Icon = AlertCircle;
           }
 
@@ -58,7 +58,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               </div>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="p-1 rounded-lg hover:bg-white/10 transition-colors opacity-70 hover:opacity-100 shrink-0"
+                className="p-1 rounded-lg hover:bg-black/5 transition-colors opacity-70 hover:opacity-100 shrink-0"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

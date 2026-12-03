@@ -384,7 +384,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
                       title={`Rate ${score} out of 10`}
                       className={`h-9 w-9 rounded-lg border text-sm font-bold transition-colors ${
                         selectedRating === score
-                          ? 'border-spider-primary bg-spider-primary text-black'
+                          ? 'border-spider-primary bg-spider-primary text-white'
                           : 'border-spider-border bg-white hover:border-spider-primary'
                       }`}
                     >

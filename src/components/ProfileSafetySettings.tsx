@@ -135,7 +135,7 @@ export const ProfileSafetySettings: React.FC = () => {
           type="button"
           onClick={handleSave}
           disabled={loading || busy}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-spider-primary px-3 py-2 text-xs font-bold text-black disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-spider-primary px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
         >
           <Save className="h-3.5 w-3.5" />
           {busy ? 'Saving...' : 'Save preferences'}

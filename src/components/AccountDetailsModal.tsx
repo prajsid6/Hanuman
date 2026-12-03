@@ -85,8 +85,7 @@ export const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({ profil
 
         <div className="flex items-center gap-3 border-b border-spider-border/70 pb-4 pr-8">
           <div
-            className="flex h-11 w-11 items-center justify-center rounded-2xl bg-spider-primary text-lg font-black text-black"
-            style={profile.avatar_color ? { backgroundColor: profile.avatar_color } : undefined}
+            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-spider-border bg-spider-lavender text-lg font-black text-spider-deep"
           >
             {profile.name.charAt(0).toUpperCase()}
           </div>
@@ -153,13 +152,13 @@ export const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({ profil
                 <button type="button" onClick={cancelEditing} disabled={isSaving} className="rounded-xl border border-spider-border px-4 py-2 text-sm font-semibold text-spider-muted transition-colors hover:bg-spider-bg disabled:opacity-50">
                   Cancel
                 </button>
-                <button type="submit" disabled={isSaving} className="flex items-center gap-2 rounded-xl bg-spider-primary px-4 py-2 text-sm font-bold text-black transition-opacity hover:opacity-90 disabled:opacity-50">
+                <button type="submit" disabled={isSaving} className="flex items-center gap-2 rounded-xl bg-spider-primary px-4 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50">
                   <Check className="h-4 w-4" />
                   {isSaving ? 'Saving...' : 'Save changes'}
                 </button>
               </>
             ) : (
-              <button type="button" onClick={() => { setNotice(''); setIsEditing(true); }} className="flex items-center gap-2 rounded-xl bg-spider-primary px-4 py-2 text-sm font-bold text-black transition-opacity hover:opacity-90">
+              <button type="button" onClick={() => { setNotice(''); setIsEditing(true); }} className="flex items-center gap-2 rounded-xl bg-spider-primary px-4 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90">
                 <Pencil className="h-4 w-4" />
                 Edit details
               </button>

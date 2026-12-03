@@ -134,7 +134,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               role="tab"
               aria-selected={mode === 'signin'}
               onClick={() => changeMode('signin')}
-              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${mode === 'signin' ? 'bg-spider-primary text-black shadow-sm' : 'text-spider-muted hover:bg-white/70'}`}
+              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${mode === 'signin' ? 'bg-spider-primary text-white shadow-sm' : 'text-spider-muted hover:bg-white/70'}`}
             >
               Sign In
             </button>
@@ -143,7 +143,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               role="tab"
               aria-selected={mode === 'signup'}
               onClick={() => changeMode('signup')}
-              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${mode === 'signup' ? 'bg-spider-primary text-black shadow-sm' : 'text-spider-muted hover:bg-white/70'}`}
+              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${mode === 'signup' ? 'bg-spider-primary text-white shadow-sm' : 'text-spider-muted hover:bg-white/70'}`}
             >
               Sign Up
             </button>

@@ -4,22 +4,22 @@
 
 @layer base {
   :root {
-    --spider-primary:  #FFC200;
-    --spider-bg:       #F8FAFC;
+    --spider-primary:  #6D28D9;
+    --spider-bg:       #FCFAFF;
     --spider-surface:  #FFFFFF;
     --spider-elevated: #FFFFFF;
-    --spider-border:   #E2E8F0;
-    --spider-text:     #1E293B;
-    --spider-muted:    #64748B;
+    --spider-border:   #E9DDF7;
+    --spider-text:     #2E2438;
+    --spider-muted:    #6B6275;
   }
 
   html {
-    background-color: #F8FAFC;
+    background-color: #FCFAFF;
   }
 
   body {
-    background-color: #F8FAFC;
-    color: #1E293B;
+    background-color: #FCFAFF;
+    color: #2E2438;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -31,14 +31,14 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #F8FAFC;
+    background: #FCFAFF;
   }
   ::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
+    background: #D8C8EB;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #FFC200;
+    background: #6D28D9;
   }
 
   /* Remove outline on autofill */
@@ -46,7 +46,7 @@
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
     -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
-    -webkit-text-fill-color: #1E293B !important;
+    -webkit-text-fill-color: #2E2438 !important;
     transition: background-color 5000s ease-in-out 0s;
   }
 }
@@ -56,7 +56,7 @@
   /* ─── Buttons ─────────────────────────────────────── */
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-black bg-spider-primary hover:bg-spider-hover transition-all duration-150 shadow-spider-sm hover:shadow-yellow-glow active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-white bg-spider-primary hover:bg-spider-hover transition-all duration-150 shadow-spider-sm hover:shadow-purple-glow active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none;
   }
 
   .btn-secondary {
@@ -86,7 +86,7 @@
   /* ─── Status Badges ─────────────────────────────── */
 
   .badge-open {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200;
   }
 
   .badge-connected {
@@ -94,19 +94,19 @@
   }
 
   .badge-completed {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-spider-muted border border-spider-border;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-spider-soft text-spider-muted border border-spider-border;
   }
 
   .badge-pending {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200;
   }
 
   .badge-accepted {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200;
   }
 
   .badge-declined {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-500/15 text-red-400 border border-red-500/30;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200;
   }
 
   /* ─── Utility ───────────────────────────────────── */
@@ -121,14 +121,8 @@
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-spider-primary to-yellow-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-spider-primary to-purple-400 bg-clip-text text-transparent;
   }
-}
-
-body,
-body :not(svg):not(path):not(.gradient-text),
-body :not(svg):not(path):not(.gradient-text)::placeholder {
-  color: #000000 !important;
 }
 
 @media (max-width: 639px) {

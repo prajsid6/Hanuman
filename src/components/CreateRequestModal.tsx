@@ -155,7 +155,7 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {error && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -163,7 +163,7 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-bold text-spider-text">What do you need help with? <span className="text-red-400">*</span></label>
+              <label className="text-xs font-bold text-spider-text">What do you need help with? <span className="text-rose-700">*</span></label>
               <span className="text-[10px] text-spider-muted">{description.length}/1000</span>
             </div>
             <textarea
@@ -178,7 +178,7 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
           <div>
             <label htmlFor="request-locality" className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-spider-text">
               <MapPin className="h-3.5 w-3.5 text-spider-primary" />
-              Bengaluru locality {connectionMode === 'in_person' ? <span className="text-red-400">*</span> : <span className="font-normal text-spider-muted">(optional)</span>}
+              Bengaluru locality {connectionMode === 'in_person' ? <span className="text-rose-700">*</span> : <span className="font-normal text-spider-muted">(optional)</span>}
             </label>
             <select
               id="request-locality"
