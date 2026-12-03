@@ -32,7 +32,7 @@ export const CapturedLocationEditor: React.FC<CapturedLocationEditorProps> = ({
         )}
       </div>
       <p className="mt-2 text-[10px] leading-relaxed text-spider-muted">
-        Edit the locality or landmark above if needed before sending.
+        Choose a safe nearby meeting point; do not share your home address.
       </p>
     </section>
   );

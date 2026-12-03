@@ -3,7 +3,6 @@ import { useAuth } from '../context/AuthContext';
 import { DataService } from '../services/dataService';
 import type { HelpRequest } from '../types';
 import { X, IndianRupee, Sparkles, AlertCircle, MapPin, Video, LocateFixed, LoaderCircle } from 'lucide-react';
-import { BENGALURU_LOCALITIES } from '../lib/bengaluruLocalities';
 import { captureLocation, type CapturedLocation } from '../lib/geolocation';
 import { CapturedLocationEditor } from './CapturedLocationEditor';
 
@@ -24,7 +23,6 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
   const [description, setDescription] = useState('');
   const [details, setDetails] = useState('');
   const [budgetInr, setBudgetInr] = useState<string>('');
-  const [locality, setLocality] = useState('');
   const [connectionMode, setConnectionMode] = useState<'virtual' | 'in_person'>('virtual');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,10 +52,6 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
       setError('Budget must be a positive number.');
       return;
     }
-    if (connectionMode === 'in_person' && !locality) {
-      setError('Choose a Bengaluru locality for an in-person request.');
-      return;
-    }
     if (connectionMode === 'in_person' && !capturedLocation) {
       setError('Capture your current location for an in-person request.');
       return;
@@ -68,7 +62,6 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
       const created = await DataService.createRequest(currentUser.id, {
         description: trimmedDesc,
         details: details.trim() || undefined,
-        locality: locality || undefined,
         budget_inr: parsedBudget,
         connection_mode: connectionMode,
         ...(capturedLocation ? {
@@ -80,7 +73,6 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
       setDescription('');
       setDetails('');
       setBudgetInr('');
-      setLocality('');
       setConnectionMode('virtual');
       setCapturedLocation(null);
       setHasCapturedLocation(false);
@@ -176,21 +168,7 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="request-locality" className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-spider-text">
-              <MapPin className="h-3.5 w-3.5 text-spider-primary" />
-              Bengaluru locality {connectionMode === 'in_person' ? <span className="text-rose-700">*</span> : <span className="font-normal text-spider-muted">(optional)</span>}
-            </label>
-            <select
-              id="request-locality"
-              required={connectionMode === 'in_person'}
-              value={locality}
-              onChange={(event) => setLocality(event.target.value)}
-              className="input-field text-sm"
-            >
-              <option value="">Select a locality</option>
-              {BENGALURU_LOCALITIES.map((area) => <option key={area} value={area}>{area}</option>)}
-            </select>
-            <p className="mt-1 text-[11px] text-spider-muted">If provided, your locality and current location are visible to people viewing this request. Use a safe nearby meeting point, not your home address.</p>
+            <p className="text-[11px] text-spider-muted">For in-person requests, share a safe nearby meeting point using your current location. Do not use your home address.</p>
             <div className="mt-2">
               <button
                 type="button"
@@ -286,7 +264,7 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
             <button type="button" onClick={onClose} title="Discard this request" className="btn-outline py-2 px-4 text-xs">Cancel</button>
             <button
               type="submit"
-              disabled={loading || description.trim().length < 5 || (connectionMode === 'in_person' && (!locality || !capturedLocation))}
+              disabled={loading || description.trim().length < 5 || (connectionMode === 'in_person' && !capturedLocation)}
               title="Publish this help request"
               className="btn-primary py-2 px-5 text-xs font-black"
             >

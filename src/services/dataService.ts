@@ -549,9 +549,6 @@ export const DataService = {
     if (locality && locality.length > 80) {
       throw new Error('Locality must be 80 characters or fewer.');
     }
-    if (payload.connection_mode === 'in_person' && !locality) {
-      throw new Error('Choose a locality for an in-person request.');
-    }
     if (firestore) {
       const requestRef = doc(collection(firestore, 'requests'));
       const requester = await this.getPublicProfile(requesterId);

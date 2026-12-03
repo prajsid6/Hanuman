@@ -226,11 +226,17 @@ describe('Spider DataService & Marketplace Logic', () => {
     expect(new Set([...firstPage.offers, ...secondPage.offers].map((offer) => offer.id)).size).toBe(25);
   });
 
-  it('requires a locality for in-person help requests', async () => {
-    await expect(DataService.createRequest(testProfiles[0].id, {
+  it('allows in-person help requests without a locality', async () => {
+    const request = await DataService.createRequest(testProfiles[0].id, {
       description: 'Need help carrying a table',
-      connection_mode: 'in_person'
-    })).rejects.toThrow('Choose a locality');
+      connection_mode: 'in_person',
+      latitude: 12.9716,
+      longitude: 77.5946
+    });
+
+    expect(request.locality).toBeUndefined();
+    expect(request.latitude).toBe(12.9716);
+    expect(request.longitude).toBe(77.5946);
   });
 
   it('creates urgent requests and hides expired alerts', async () => {

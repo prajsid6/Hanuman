@@ -4,7 +4,6 @@ import { ToastProvider, useToast } from './context/ToastContext';
 import { DataService } from './services/dataService';
 import type { RequestPageCursor } from './services/dataService';
 import type { HelpRequest } from './types';
-import { BENGALURU_LOCALITIES } from './lib/bengaluruLocalities';
 import { Navbar } from './components/Navbar';
 import { HeroBanner } from './components/HeroBanner';
 import { RequestCard } from './components/RequestCard';
@@ -49,7 +48,6 @@ const SpiderApp: React.FC = () => {
   // Filters & State
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
-  const [activeLocality, setActiveLocality] = useState('');
   const [currentTab, setCurrentTab] = useState<FilterTab>('all');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
 
@@ -73,7 +71,7 @@ const SpiderApp: React.FC = () => {
     setRequestCursor(null);
     try {
       if (demoAuthEnabled) DataService.ensureLocalDemoData();
-      const page = await DataService.getRequestPage(null, activeLocality || undefined, currentUserId);
+      const page = await DataService.getRequestPage(null, undefined, currentUserId);
       setRequests(page.requests);
       setHasMoreRequests(page.hasMore);
       setRequestCursor(page.nextCursor);
@@ -83,11 +81,11 @@ const SpiderApp: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [activeLocality, currentUserId, demoAuthEnabled]);
+  }, [currentUserId, demoAuthEnabled]);
 
   const refreshRequests = useCallback(async () => {
     try {
-      const page = await DataService.getRequestPage(null, activeLocality || undefined, currentUserId);
+      const page = await DataService.getRequestPage(null, undefined, currentUserId);
       setRequests((current) => {
         const refreshedIds = new Set(page.requests.map((request) => request.id));
         const retained = current.filter((request) => !refreshedIds.has(request.id));
@@ -98,13 +96,13 @@ const SpiderApp: React.FC = () => {
     } catch (refreshError) {
       console.error('Failed to refresh marketplace requests:', refreshError);
     }
-  }, [activeLocality, currentUserId, requestCursor]);
+  }, [currentUserId, requestCursor]);
 
   const loadMoreRequests = useCallback(async () => {
     if (!requestCursor || loadingMoreRequests) return;
     setLoadingMoreRequests(true);
     try {
-      const page = await DataService.getRequestPage(requestCursor, activeLocality || undefined, currentUserId);
+      const page = await DataService.getRequestPage(requestCursor, undefined, currentUserId);
       setRequests((current) => {
         const existingIds = new Set(current.map((request) => request.id));
         return [...current, ...page.requests.filter((request) => !existingIds.has(request.id))];
@@ -117,7 +115,7 @@ const SpiderApp: React.FC = () => {
     } finally {
       setLoadingMoreRequests(false);
     }
-  }, [activeLocality, currentUserId, loadingMoreRequests, requestCursor, showToast]);
+  }, [currentUserId, loadingMoreRequests, requestCursor, showToast]);
 
   const removeExpiredEmergencyRequests = useCallback(() => {
     const now = Date.now();
@@ -164,14 +162,13 @@ const SpiderApp: React.FC = () => {
     const requestIds = requestIdsKey ? requestIdsKey.split('|') : [];
     const unsubscribe = DataService.subscribeToMarketplace(
       () => { void refreshRequests(); },
-      requestIds,
-      activeLocality || undefined
+      requestIds
     );
 
     return () => {
       unsubscribe();
     };
-  }, [activeLocality, refreshRequests, requestIdsKey]);
+  }, [refreshRequests, requestIdsKey]);
 
   useEffect(() => {
     const activeEmergencyExpiries = requests
@@ -230,10 +227,6 @@ const SpiderApp: React.FC = () => {
   const filteredRequests = useMemo(() => {
     const liveEmergencyIds = new Set(liveEmergencyRequests.map((request) => request.id));
     let result = requests.filter((request) => !liveEmergencyIds.has(request.id));
-    if (activeLocality) {
-      result = result.filter((request) => request.locality === activeLocality);
-    }
-
     // Search query filter
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
@@ -305,7 +298,7 @@ const SpiderApp: React.FC = () => {
     });
 
     return result;
-  }, [requests, liveEmergencyRequests, searchQuery, activeCategory, activeLocality, currentTab, sortBy, currentUser]);
+  }, [requests, liveEmergencyRequests, searchQuery, activeCategory, currentTab, sortBy, currentUser]);
 
   // Counts for tabs
   const openCount = requests.filter((r) => r.status === 'Open').length;
@@ -403,18 +396,6 @@ const SpiderApp: React.FC = () => {
               </span>
             </label>
             <label className="block w-full text-[10px] font-bold uppercase tracking-wider text-spider-muted sm:w-auto">
-              Bengaluru locality
-              <select
-                value={activeLocality}
-                onChange={(event) => setActiveLocality(event.target.value)}
-                title="Filter requests by Bengaluru locality"
-                className="mt-2 block w-full min-w-0 rounded-xl border border-spider-border/80 bg-white px-3 py-2 text-base font-semibold normal-case tracking-normal text-spider-text shadow-xs focus:border-spider-primary focus:outline-none focus:ring-2 focus:ring-spider-primary/20 sm:w-auto sm:min-w-48 sm:text-xs"
-              >
-                <option value="">All Bengaluru localities</option>
-                {BENGALURU_LOCALITIES.map((area) => <option key={area} value={area}>{area}</option>)}
-              </select>
-            </label>
-            <label className="block w-full text-[10px] font-bold uppercase tracking-wider text-spider-muted sm:w-auto">
               Filter by status
               <select
                 value={currentTab}
@@ -496,18 +477,17 @@ const SpiderApp: React.FC = () => {
               </div>
               <h3 className="text-base font-bold text-spider-text">No requests found</h3>
               <p className="text-xs text-spider-muted mt-1 max-w-sm mx-auto">
-                {searchQuery || activeCategory !== 'All' || currentTab !== 'all' || activeLocality
+                {searchQuery || activeCategory !== 'All' || currentTab !== 'all'
                   ? 'No help requests matched your current filters. Try searching for something else or clearing filters.'
                   : 'Be the first to post a help request in your community!'}
               </p>
               <div className="mt-4 flex items-center justify-center gap-2">
-                {(searchQuery || activeCategory !== 'All' || currentTab !== 'all' || activeLocality) && (
+                {(searchQuery || activeCategory !== 'All' || currentTab !== 'all') && (
                   <button
                     onClick={() => {
                       setSearchQuery('');
                       setActiveCategory('All');
                       setCurrentTab('all');
-                      setActiveLocality('');
                     }}
                     className="btn-outline py-2 px-4 text-xs font-semibold"
                     title="Remove search and request filters"
