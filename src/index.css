@@ -130,5 +130,17 @@
   input[type="search"],
   select {
     font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline,
+  .btn-ghost {
+    min-height: 44px;
+  }
+
+  body {
+    padding-inline: max(env(safe-area-inset-left), 0px) max(env(safe-area-inset-right), 0px);
   }
 }
