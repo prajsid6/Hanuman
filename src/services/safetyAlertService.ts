@@ -45,8 +45,22 @@ const callSafetyAlert = async (
   payload: Record<string, unknown>
 ): Promise<SafetyAlertResponse> => {
   if (!functions) throw new Error('SOS features require a configured Firebase project and deployed Cloud Functions.');
-  const response = await httpsCallable<Record<string, unknown>, SafetyAlertResponse>(functions, 'safetyAlert')(payload);
-  return response.data;
+  try {
+    const response = await httpsCallable<Record<string, unknown>, SafetyAlertResponse>(functions, 'safetyAlert')(payload);
+    return response.data;
+  } catch (error) {
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 'functions/internal'
+    ) {
+      throw new Error(
+        'The SOS server encountered an internal error. Please try again. If this continues, contact support; call local emergency services if you are in immediate danger.'
+      );
+    }
+    throw error;
+  }
 };
 
 const getApproximateLocation = async (): Promise<{ latitude: number; longitude: number }> => {

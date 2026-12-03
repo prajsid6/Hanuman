@@ -302,6 +302,18 @@ export const safetyAlert = onCall({ secrets: [vapidPrivateKey] }, async (request
     const recipients = [...nearbyUsers.entries()]
       .sort((left, right) => left[1].distance - right[1].distance)
       .slice(0, Number(preference.recipientLimit));
+    if (recipients.length > 0) {
+      try {
+        webPush.setVapidDetails(vapidSubject.value(), vapidPublicKey.value(), vapidPrivateKey.value());
+      } catch (error) {
+        console.error('SOS VAPID configuration is unavailable or invalid.', error);
+        throw new HttpsError(
+          'failed-precondition',
+          'SOS notifications are not configured correctly on the server. Please contact support.'
+        );
+      }
+    }
+
     const requestRef = db.collection('requests').doc();
     const profile = await db.collection('publicProfiles').doc(uid).get();
     if (!profile.exists) throw new HttpsError('failed-precondition', 'Your profile is missing.');
@@ -326,7 +338,6 @@ export const safetyAlert = onCall({ secrets: [vapidPrivateKey] }, async (request
       created_at: FieldValue.serverTimestamp()
     });
 
-    webPush.setVapidDetails(vapidSubject.value(), vapidPublicKey.value(), vapidPrivateKey.value());
     const deliveredUsers = await Promise.all(recipients.map(async ([, recipient]) => {
       const deliveries = await Promise.all(recipient.subscriptions.map(async (subscription) => {
         const saved = subscription.data();
