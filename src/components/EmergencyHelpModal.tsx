@@ -148,7 +148,7 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
           <div>
             <label htmlFor="emergency-area" className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-spider-text">
               <MapPin className="h-3.5 w-3.5 text-rose-600" />
-              Your Bengaluru locality or nearby landmark
+              Your locality or nearby landmark
             </label>
             <input
               id="emergency-area"
