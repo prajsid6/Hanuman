@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { AlertTriangle, MapPin, X } from 'lucide-react';
+import { AlertTriangle, LoaderCircle, LocateFixed, MapPin, X } from 'lucide-react';
+import { captureLocation, type CapturedLocation } from '../lib/geolocation';
+import { CapturedLocationEditor } from './CapturedLocationEditor';
 
 interface SafetySOSModalProps {
   isOpen: boolean;
   isSending: boolean;
   onClose: () => void;
-  onSubmit: (locationAddress: string) => Promise<void>;
+  onSubmit: (locationAddress: string, location: CapturedLocation) => Promise<void>;
 }
 
 export const SafetySOSModal: React.FC<SafetySOSModalProps> = ({
@@ -16,6 +18,9 @@ export const SafetySOSModal: React.FC<SafetySOSModalProps> = ({
 }) => {
   const [locationAddress, setLocationAddress] = useState('');
   const [error, setError] = useState('');
+  const [capturedLocation, setCapturedLocation] = useState<CapturedLocation | null>(null);
+  const [capturingLocation, setCapturingLocation] = useState(false);
+  const [hasCapturedLocation, setHasCapturedLocation] = useState(false);
 
   if (!isOpen) return null;
 
@@ -26,14 +31,33 @@ export const SafetySOSModal: React.FC<SafetySOSModalProps> = ({
       setError('Enter an address, area, or nearby landmark so people can find you.');
       return;
     }
+    if (!capturedLocation) {
+      setError('Capture your exact current location before sending the SOS.');
+      return;
+    }
 
     setError('');
     try {
-      await onSubmit(address);
+      await onSubmit(address, capturedLocation);
       setLocationAddress('');
+      setCapturedLocation(null);
+      setHasCapturedLocation(false);
       onClose();
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Could not send the SOS. Please try again.');
+    }
+  };
+
+  const handleCaptureLocation = async () => {
+    setCapturingLocation(true);
+    setError('');
+    try {
+      setCapturedLocation(await captureLocation());
+      setHasCapturedLocation(true);
+    } catch (locationError) {
+      setError(locationError instanceof Error ? locationError.message : 'Could not capture your location.');
+    } finally {
+      setCapturingLocation(false);
     }
   };
 
@@ -66,7 +90,7 @@ export const SafetySOSModal: React.FC<SafetySOSModalProps> = ({
         </div>
 
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-          For immediate danger or a medical emergency, contact your local emergency services. This SOS uses your current approximate location to find recipients and shares the address you enter below with them.
+          For immediate danger or a medical emergency, contact your local emergency services. Your captured coordinates are used to find nearby opted-in recipients and shared with them along with the address you enter below.
         </div>
 
         <form onSubmit={(event) => void handleSubmit(event)} className="mt-5 space-y-4">
@@ -90,13 +114,30 @@ export const SafetySOSModal: React.FC<SafetySOSModalProps> = ({
             />
           </label>
 
+          <div>
+            <button
+              type="button"
+              onClick={() => void handleCaptureLocation()}
+              disabled={isSending || capturingLocation}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-[11px] font-bold text-rose-700 disabled:opacity-50"
+            >
+              {capturingLocation ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <LocateFixed className="h-3.5 w-3.5" />}
+              {capturingLocation ? 'Capturing location...' : hasCapturedLocation ? 'Location captured — refresh' : 'Capture my exact current location'}
+            </button>
+            {hasCapturedLocation && (
+              <CapturedLocationEditor
+                value={capturedLocation}
+              />
+            )}
+          </div>
+
           {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
 
           <div className="flex justify-end gap-2 border-t border-spider-border/60 pt-4">
             <button type="button" onClick={onClose} disabled={isSending} className="btn-outline px-4 py-2 text-xs font-bold disabled:opacity-50">
               Cancel
             </button>
-            <button type="submit" disabled={isSending || locationAddress.trim().length < 3} className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700 disabled:opacity-50">
+            <button type="submit" disabled={isSending || locationAddress.trim().length < 3 || !capturedLocation} className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700 disabled:opacity-50">
               <AlertTriangle className="h-3.5 w-3.5" />
               {isSending ? 'Sending SOS...' : 'Send SOS'}
             </button>

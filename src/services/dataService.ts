@@ -567,6 +567,11 @@ export const DataService = {
         created_at: new Date().toISOString(),
         is_emergency: payload.is_emergency ?? false,
         expires_at: payload.expires_at ?? null,
+        ...(typeof payload.latitude === 'number' ? { latitude: payload.latitude } : {}),
+        ...(typeof payload.longitude === 'number' ? { longitude: payload.longitude } : {}),
+        ...(typeof payload.location_accuracy_meters === 'number'
+          ? { location_accuracy_meters: payload.location_accuracy_meters }
+          : {}),
         offers_count: 0,
         requester: requester || undefined
       };
@@ -575,7 +580,7 @@ export const DataService = {
       } catch (error) {
         rethrowMarketplacePermissionError(
           error,
-          'An active ₹100/month subscription is required to post a request. Activate it from Account details, then try again.'
+          'Could not post the request. Please try again.'
         );
       }
       return newRequest;
@@ -598,6 +603,11 @@ export const DataService = {
       created_at: new Date().toISOString(),
       is_emergency: payload.is_emergency ?? false,
       expires_at: payload.expires_at ?? null,
+      ...(typeof payload.latitude === 'number' ? { latitude: payload.latitude } : {}),
+      ...(typeof payload.longitude === 'number' ? { longitude: payload.longitude } : {}),
+      ...(typeof payload.location_accuracy_meters === 'number'
+        ? { location_accuracy_meters: payload.location_accuracy_meters }
+        : {}),
       offers_count: 0,
       requester: requester
         ? {
@@ -613,6 +623,19 @@ export const DataService = {
     requests.unshift(newReq);
     setLocal('requests', requests);
     return newReq;
+  },
+
+  async updateRequest(requestId: string, changes: Partial<Pick<HelpRequest, 'expires_at' | 'status'>>): Promise<void> {
+    if (firestore) {
+      await updateDoc(doc(firestore, 'requests', requestId), changes);
+      return;
+    }
+
+    const requests = getLocal<HelpRequest[]>('requests', []);
+    const target = requests.find(request => request.id === requestId);
+    if (!target) throw new Error('This request is no longer available.');
+    Object.assign(target, changes);
+    setLocal('requests', requests);
   },
 
   async updateRequestStatus(requestId: string, status: HelpRequest['status']): Promise<void> {
@@ -868,7 +891,7 @@ export const DataService = {
       } catch (error) {
         rethrowMarketplacePermissionError(
           error,
-          'An active ₹100/month subscription is required to submit offers. Activate it from Account details, then try again.'
+          'Could not submit the offer. Please try again.'
         );
       }
     }
@@ -941,7 +964,7 @@ export const DataService = {
       } catch (error) {
         rethrowMarketplacePermissionError(
           error,
-          'Both requester and helper need an active ₹100/month subscription to accept an offer.'
+          'Could not accept the offer. Please try again.'
         );
       }
       return;

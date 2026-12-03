@@ -1,5 +1,6 @@
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../lib/firebase';
+import type { CapturedLocation } from '../lib/geolocation';
 
 export interface SafetyAlertPreferences {
   radiusMeters: number;
@@ -161,10 +162,15 @@ export const disableNearbySafetyAlerts = async (): Promise<void> => {
 };
 
 export const triggerSafetySOS = async (
-  locationAddress: string
+  locationAddress: string,
+  capturedLocation: CapturedLocation
 ): Promise<{ recipients: number }> => {
-  const location = await getApproximateLocation();
-  const result = await callSafetyAlert({ action: 'trigger', locationAddress, ...location });
+  const result = await callSafetyAlert({
+    action: 'trigger',
+    locationAddress,
+    latitude: Number(capturedLocation.latitude.toFixed(6)),
+    longitude: Number(capturedLocation.longitude.toFixed(6))
+  });
   if (typeof result.recipients !== 'number') throw new Error('Firebase returned an invalid SOS delivery result.');
   return { recipients: result.recipients };
 };

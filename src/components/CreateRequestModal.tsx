@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { DataService } from '../services/dataService';
 import type { HelpRequest } from '../types';
-import { X, IndianRupee, Sparkles, AlertCircle, MapPin, Video } from 'lucide-react';
+import { X, IndianRupee, Sparkles, AlertCircle, MapPin, Video, LocateFixed, LoaderCircle } from 'lucide-react';
 import { BENGALURU_LOCALITIES } from '../lib/bengaluruLocalities';
+import { captureLocation, type CapturedLocation } from '../lib/geolocation';
+import { CapturedLocationEditor } from './CapturedLocationEditor';
 
 interface CreateRequestModalProps {
   isOpen: boolean;
@@ -26,6 +28,9 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
   const [connectionMode, setConnectionMode] = useState<'virtual' | 'in_person'>('virtual');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [capturedLocation, setCapturedLocation] = useState<CapturedLocation | null>(null);
+  const [capturingLocation, setCapturingLocation] = useState(false);
+  const [hasCapturedLocation, setHasCapturedLocation] = useState(false);
 
   if (!isOpen) return null;
 
@@ -53,6 +58,10 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
       setError('Choose a Bengaluru locality for an in-person request.');
       return;
     }
+    if (connectionMode === 'in_person' && !capturedLocation) {
+      setError('Capture your current location for an in-person request.');
+      return;
+    }
 
     setLoading(true);
     try {
@@ -61,13 +70,20 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
         details: details.trim() || undefined,
         locality: locality || undefined,
         budget_inr: parsedBudget,
-        connection_mode: connectionMode
+        connection_mode: connectionMode,
+        ...(capturedLocation ? {
+          latitude: capturedLocation.latitude,
+          longitude: capturedLocation.longitude,
+          location_accuracy_meters: capturedLocation.accuracyMeters
+        } : {})
       });
       setDescription('');
       setDetails('');
       setBudgetInr('');
       setLocality('');
       setConnectionMode('virtual');
+      setCapturedLocation(null);
+      setHasCapturedLocation(false);
       onSuccess(created);
       onClose();
     } catch (err: any) {
@@ -81,6 +97,19 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
     setDescription(d);
     setDetails(det);
     setBudgetInr(b);
+  };
+
+  const handleCaptureLocation = async () => {
+    setCapturingLocation(true);
+    setError(null);
+    try {
+      setCapturedLocation(await captureLocation());
+      setHasCapturedLocation(true);
+    } catch (locationError) {
+      setError(locationError instanceof Error ? locationError.message : 'Could not capture your location.');
+    } finally {
+      setCapturingLocation(false);
+    }
   };
 
   return (
@@ -161,7 +190,24 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
               <option value="">Select a locality</option>
               {BENGALURU_LOCALITIES.map((area) => <option key={area} value={area}>{area}</option>)}
             </select>
-            <p className="mt-1 text-[11px] text-spider-muted">Share only your general area. Don’t include a home address here.</p>
+            <p className="mt-1 text-[11px] text-spider-muted">If provided, your locality and current location are visible to people viewing this request. Use a safe nearby meeting point, not your home address.</p>
+            <div className="mt-2">
+              <button
+                type="button"
+                onClick={() => void handleCaptureLocation()}
+                disabled={capturingLocation}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-spider-primary/30 bg-spider-primary/10 px-3 py-2 text-[11px] font-bold text-spider-deep disabled:opacity-50"
+              >
+                {capturingLocation ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <LocateFixed className="h-3.5 w-3.5" />}
+                {capturingLocation ? 'Capturing location...' : hasCapturedLocation ? 'Location captured — refresh' : 'Use my current location'}
+              </button>
+              {hasCapturedLocation && (
+                <CapturedLocationEditor value={capturedLocation} />
+              )}
+              {connectionMode === 'virtual' && (
+                <p className="mt-1 text-[10px] text-spider-muted">Current location is optional for virtual requests.</p>
+              )}
+            </div>
           </div>
 
           <div>
@@ -240,7 +286,7 @@ export const CreateRequestModal: React.FC<CreateRequestModalProps> = ({
             <button type="button" onClick={onClose} title="Discard this request" className="btn-outline py-2 px-4 text-xs">Cancel</button>
             <button
               type="submit"
-              disabled={loading || description.trim().length < 5}
+              disabled={loading || description.trim().length < 5 || (connectionMode === 'in_person' && (!locality || !capturedLocation))}
               title="Publish this help request"
               className="btn-primary py-2 px-5 text-xs font-black"
             >

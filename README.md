@@ -1,6 +1,6 @@
 # Hanuman
 
-Hanuman is a peer-to-peer paid help marketplace built with React, TypeScript, and Vite. Production marketplace access requires a ₹100/month Razorpay subscription for each requester or helper account; emergency-alert extensions use a separate one-time payment.
+Hanuman is a free peer-to-peer help marketplace built with React, TypeScript, and Vite. A monthly marketplace subscription and paid emergency extensions are planned; they are currently marked as coming soon and are not required.
 
 ## Run locally
 

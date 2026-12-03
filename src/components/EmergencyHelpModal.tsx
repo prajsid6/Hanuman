@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { AlertTriangle, MapPin, Timer, X } from 'lucide-react';
+import { AlertTriangle, LocateFixed, LoaderCircle, MapPin, Timer, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { DataService } from '../services/dataService';
 import type { HelpRequest } from '../types';
+import { captureLocation, type CapturedLocation } from '../lib/geolocation';
+import { CapturedLocationEditor } from './CapturedLocationEditor';
 
 interface EmergencyHelpModalProps {
   isOpen: boolean;
@@ -23,6 +25,9 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
   const [durationMinutes, setDurationMinutes] = useState(20);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [capturedLocation, setCapturedLocation] = useState<CapturedLocation | null>(null);
+  const [capturingLocation, setCapturingLocation] = useState(false);
+  const [hasCapturedLocation, setHasCapturedLocation] = useState(false);
 
   if (!isOpen) return null;
 
@@ -45,6 +50,10 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
       setError('Add your area or a nearby landmark so community members can find you.');
       return;
     }
+    if (!capturedLocation) {
+      setError('Capture your current location before sending the urgent help alert.');
+      return;
+    }
 
     setLoading(true);
     try {
@@ -54,16 +63,34 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
         locality: location,
         connection_mode: 'in_person',
         is_emergency: true,
-        expires_at: new Date(Date.now() + durationMinutes * 60 * 1000).toISOString()
+        expires_at: new Date(Date.now() + durationMinutes * 60 * 1000).toISOString(),
+        latitude: capturedLocation.latitude,
+        longitude: capturedLocation.longitude,
+        location_accuracy_meters: capturedLocation.accuracyMeters
       });
       setDescription('');
       setArea('');
+      setCapturedLocation(null);
+      setHasCapturedLocation(false);
       onSuccess(request);
       onClose();
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Could not alert the community. Please try again.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCaptureLocation = async () => {
+    setCapturingLocation(true);
+    setError('');
+    try {
+      setCapturedLocation(await captureLocation());
+      setHasCapturedLocation(true);
+    } catch (locationError) {
+      setError(locationError instanceof Error ? locationError.message : 'Could not capture your location.');
+    } finally {
+      setCapturingLocation(false);
     }
   };
 
@@ -132,7 +159,21 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
               placeholder="For example: Indiranagar"
               className="input-field text-sm"
             />
-            <p className="mt-1 text-[11px] text-spider-muted">This area is visible with your public request. Share a neighborhood only, not your address or live location.</p>
+            <p className="mt-1 text-[11px] text-spider-muted">The area and captured coordinates are visible to people viewing this public alert. Choose a safe nearby meeting point.</p>
+            <button
+              type="button"
+              onClick={() => void handleCaptureLocation()}
+              disabled={capturingLocation}
+              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-[11px] font-bold text-rose-700 disabled:opacity-50"
+            >
+              {capturingLocation ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <LocateFixed className="h-3.5 w-3.5" />}
+              {capturingLocation ? 'Capturing location...' : hasCapturedLocation ? 'Location captured — refresh' : 'Use my exact current location'}
+            </button>
+            {hasCapturedLocation && (
+              <CapturedLocationEditor
+                value={capturedLocation}
+              />
+            )}
           </div>
 
           <fieldset>
@@ -151,7 +192,7 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
                   }`}
                 >
                   <span>{minutes} {minutes === 1 ? 'minute' : 'minutes'}</span>
-                  <span className="mt-1 block text-xs font-black">₹{minutes * 5}</span>
+                  <span className="mt-1 block text-xs font-black">Free pass</span>
                   {minutes === 20 && <span className="mt-0.5 block text-[10px] font-semibold">Default</span>}
                 </button>
               ))}
@@ -166,7 +207,7 @@ export const EmergencyHelpModal: React.FC<EmergencyHelpModalProps> = ({
             <button type="button" onClick={onClose} className="btn-outline px-4 py-2 text-xs">Cancel</button>
             <button
               type="submit"
-              disabled={loading || description.trim().length < 5 || !area.trim()}
+              disabled={loading || description.trim().length < 5 || !area.trim() || !capturedLocation}
               className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2 text-xs font-black text-white transition-colors hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <AlertTriangle className="h-4 w-4" />

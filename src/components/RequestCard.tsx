@@ -181,11 +181,11 @@ export const RequestCard: React.FC<RequestCardProps> = ({
               event.stopPropagation();
               onExtendAlert(request);
             }}
-            title="Extend this urgent alert by 5 minutes for ₹25"
+            title="Extend this urgent alert by 5 minutes with the free pass"
             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-2.5 py-2 text-[11px] font-bold text-rose-700 transition-colors hover:bg-rose-100 sm:py-1.5"
           >
             <Timer className="h-3.5 w-3.5" />
-            Buy 5 more mins · ₹25
+            Add 5 more mins · Free
           </button>
         ) : isRequester ? (
           <span className="text-xs font-bold text-spider-muted flex items-center gap-1 group-hover:text-spider-text transition-colors">

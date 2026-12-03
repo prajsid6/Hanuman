@@ -35,6 +35,9 @@ export interface HelpRequest {
   is_demo?: boolean;
   expires_at?: string | null;
   accepted_offer_id?: string;
+  latitude?: number;
+  longitude?: number;
+  location_accuracy_meters?: number;
   // Joined or calculated fields
   requester?: PublicProfile;
   offers_count?: number;
@@ -75,6 +78,9 @@ export interface NewRequestPayload {
   connection_mode?: ConnectionMode;
   is_emergency?: boolean;
   expires_at?: string;
+  latitude?: number;
+  longitude?: number;
+  location_accuracy_meters?: number;
 }
 
 export interface NewOfferPayload {

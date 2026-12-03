@@ -3,7 +3,6 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider, useToast } from './context/ToastContext';
 import { DataService } from './services/dataService';
 import type { RequestPageCursor } from './services/dataService';
-import { buyEmergencyExtension } from './services/paymentService';
 import type { HelpRequest } from './types';
 import { BENGALURU_LOCALITIES } from './lib/bengaluruLocalities';
 import { Navbar } from './components/Navbar';
@@ -19,6 +18,7 @@ import { triggerSafetySOS } from './services/safetyAlertService';
 import { FeatureSuggestionModal } from './components/FeatureSuggestionModal';
 import { ReportIssueModal } from './components/ReportIssueModal';
 import { MarketplaceSubscriptionGate } from './components/MarketplaceSubscriptionGate';
+import type { CapturedLocation } from './lib/geolocation';
 import {
   Plus,
   RefreshCw,
@@ -192,22 +192,26 @@ const SpiderApp: React.FC = () => {
 
   const handleExtendAlert = async (request: HelpRequest) => {
     try {
-      await buyEmergencyExtension(request.id);
-      showToast('Payment successful. Your urgent alert was extended by 5 minutes.', 'success');
+      const expiresAt = new Date(request.expires_at || '').getTime();
+      const baseTime = Number.isFinite(expiresAt) && expiresAt > Date.now() ? expiresAt : Date.now();
+      await DataService.updateRequest(request.id, {
+        expires_at: new Date(baseTime + 5 * 60 * 1000).toISOString()
+      });
+      showToast('Free pass applied. Your urgent alert was extended by 5 minutes.', 'success');
       await loadRequests();
     } catch (extensionError) {
       showToast(extensionError instanceof Error ? extensionError.message : 'Could not extend the urgent alert.', 'error');
     }
   };
 
-  const handleTriggerSOS = async (locationAddress: string) => {
+  const handleTriggerSOS = async (locationAddress: string, location: CapturedLocation) => {
     if (!currentUser) {
       throw new Error('Sign in to trigger an SOS.');
     }
 
     setIsTriggeringSOS(true);
     try {
-      const result = await triggerSafetySOS(locationAddress);
+      const result = await triggerSafetySOS(locationAddress, location);
       await loadRequests();
       if (result.recipients === 0) {
         showToast('SOS created, but no opted-in people matched your radius. Contact emergency services if you are in danger.', 'error');
