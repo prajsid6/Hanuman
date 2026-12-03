@@ -25,8 +25,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Logo */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-spider-primary flex items-center justify-center shadow-yellow-glow">
-              <Handshake className="w-5 h-5 text-black" strokeWidth={2.4} />
+            <div className="w-9 h-9 rounded-xl bg-spider-lavender flex items-center justify-center border border-spider-border">
+              <Handshake className="w-5 h-5 text-spider-deep" strokeWidth={2.2} />
             </div>
             <div>
               <span className="text-xl font-black tracking-tight text-spider-text">Hanuman</span>

@@ -18,6 +18,7 @@ import { triggerSafetySOS } from './services/safetyAlertService';
 import { FeatureSuggestionModal } from './components/FeatureSuggestionModal';
 import { ReportIssueModal } from './components/ReportIssueModal';
 import { MarketplaceSubscriptionGate } from './components/MarketplaceSubscriptionGate';
+import { Handshake } from 'lucide-react';
 import type { CapturedLocation } from './lib/geolocation';
 import {
   Plus,
@@ -566,8 +567,8 @@ const SpiderApp: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 py-4 md:grid-cols-[minmax(190px,0.8fr)_2fr] md:items-center">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-spider-primary text-lg font-black text-spider-text shadow-yellow-glow">
-                <span aria-hidden="true">🕷</span>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-spider-border bg-spider-lavender">
+                <Handshake className="h-5 w-5 text-spider-deep" strokeWidth={2.2} aria-hidden="true" />
               </div>
               <div>
                 <p className="text-sm font-black tracking-tight text-spider-text">Hanuman</p>

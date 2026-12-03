@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, HandHelping, HeartHandshake, IndianRupee, MapPin, PhoneCall, ShieldCheck, UsersRound, Zap } from 'lucide-react';
+import { AlertTriangle, HandHelping, Handshake, HeartHandshake, IndianRupee, MapPin, PhoneCall, ShieldCheck, UsersRound } from 'lucide-react';
 
 interface HeroBannerProps {
   onRequestHelp: () => void;
@@ -28,7 +28,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           <div className="max-w-2xl">
             {/* Tag pill */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-spider-primary/15 border border-spider-primary/25 text-spider-primary text-xs font-bold mb-4">
-              <Zap className="w-3.5 h-3.5" />
+              <Handshake className="w-4 h-4 text-spider-deep" strokeWidth={2.2} />
               Hanuman Marketplace
             </div>
 
