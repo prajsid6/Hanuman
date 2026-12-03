@@ -202,6 +202,21 @@ const SpiderApp: React.FC = () => {
     }
   };
 
+  const handleCancelAlert = async (request: HelpRequest) => {
+    if (!currentUser || request.requester_id !== currentUser.id || !request.is_emergency || request.status !== 'Open') {
+      showToast('Only the person who raised an active urgent alert can cancel it.', 'error');
+      return;
+    }
+
+    try {
+      await DataService.updateRequestStatus(request.id, 'Cancelled');
+      showToast('Your urgent alert has been cancelled.', 'success');
+      await loadRequests();
+    } catch (cancelError) {
+      showToast(cancelError instanceof Error ? cancelError.message : 'Could not cancel the urgent alert.', 'error');
+    }
+  };
+
   const handleTriggerSOS = async (locationAddress: string, location: CapturedLocation) => {
     if (!currentUser) {
       throw new Error('Sign in to trigger an SOS.');
@@ -226,7 +241,10 @@ const SpiderApp: React.FC = () => {
   // Filtered & Sorted Requests
   const filteredRequests = useMemo(() => {
     const liveEmergencyIds = new Set(liveEmergencyRequests.map((request) => request.id));
-    let result = requests.filter((request) => !liveEmergencyIds.has(request.id));
+    let result = requests.filter((request) =>
+      !liveEmergencyIds.has(request.id) &&
+      !(request.is_emergency && request.status === 'Cancelled')
+    );
     // Search query filter
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
@@ -362,6 +380,7 @@ const SpiderApp: React.FC = () => {
                   onSelect={(item) => setSelectedRequest(item)}
                   onOfferHelp={(item) => setOfferTargetRequest(item)}
                   onExtendAlert={handleExtendAlert}
+                  onCancelAlert={handleCancelAlert}
                 />
               ))}
             </div>
@@ -523,6 +542,7 @@ const SpiderApp: React.FC = () => {
                   onSelect={(r) => setSelectedRequest(r)}
                   onOfferHelp={(r) => setOfferTargetRequest(r)}
                   onExtendAlert={handleExtendAlert}
+                  onCancelAlert={handleCancelAlert}
                 />
               ))}
             </div>

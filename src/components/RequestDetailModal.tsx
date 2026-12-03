@@ -270,6 +270,11 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5" /> Completed
               </span>
             )}
+            {effectiveRequestStatus === 'Cancelled' && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-spider-border bg-spider-soft px-3 py-1 text-xs font-bold text-spider-text">
+                Cancelled
+              </span>
+            )}
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { HelpRequest } from '../types';
 import { useAuth } from '../context/AuthContext';
-import { AlertTriangle, IndianRupee, MessageCircle, Clock, CheckCircle2, UserCheck, ArrowRight, Zap, Timer, MapPin, Video } from 'lucide-react';
+import { AlertTriangle, IndianRupee, MessageCircle, Clock, CheckCircle2, UserCheck, ArrowRight, Zap, Timer, MapPin, Video, XCircle } from 'lucide-react';
 
 // Format relative date
 const formatTimeAgo = (isoDate: string) => {
@@ -22,13 +22,15 @@ interface RequestCardProps {
   onSelect: (req: HelpRequest) => void;
   onOfferHelp: (req: HelpRequest) => void;
   onExtendAlert: (req: HelpRequest) => void;
+  onCancelAlert: (req: HelpRequest) => void;
 }
 
 export const RequestCard: React.FC<RequestCardProps> = ({
   request,
   onSelect,
   onOfferHelp,
-  onExtendAlert
+  onExtendAlert,
+  onCancelAlert
 }) => {
   const { currentUser } = useAuth();
   const initialSecondsRemaining = request.expires_at
@@ -72,6 +74,13 @@ export const RequestCard: React.FC<RequestCardProps> = ({
           <span className="badge-completed">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Done
+          </span>
+        );
+      case 'Cancelled':
+        return (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-spider-border bg-spider-soft px-3 py-1 text-xs font-bold text-spider-text">
+            <XCircle className="w-3.5 h-3.5" />
+            Cancelled
           </span>
         );
       default:
@@ -156,8 +165,8 @@ export const RequestCard: React.FC<RequestCardProps> = ({
       </div>
 
       {/* Footer */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-spider-border/50 pt-3.5">
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="mt-4 flex flex-col gap-3 border-t border-spider-border/50 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
           {/* Budget */}
           <div className="flex items-center gap-1 font-black text-spider-primary text-sm">
             <IndianRupee className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -176,19 +185,32 @@ export const RequestCard: React.FC<RequestCardProps> = ({
 
         {/* Action */}
         {isRequester && isLiveEmergency ? (
-          <button
-            onClick={(event) => {
-              event.stopPropagation();
-              onExtendAlert(request);
-            }}
-            title="Extend this urgent alert by 5 minutes with the free pass"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-2.5 py-2 text-[11px] font-bold text-rose-700 transition-colors hover:bg-rose-100 sm:py-1.5"
-          >
-            <Timer className="h-3.5 w-3.5" />
-            Add 5 more mins · Free
-          </button>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <button
+              onClick={(event) => {
+                event.stopPropagation();
+                onExtendAlert(request);
+              }}
+              title="Extend this urgent alert by 5 minutes with the free pass"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-rose-300 bg-white px-3 py-2 text-[11px] font-bold text-rose-700 transition-colors hover:bg-rose-100 sm:py-1.5"
+            >
+              <Timer className="h-3.5 w-3.5" />
+              Add 5 more mins · Free
+            </button>
+            <button
+              onClick={(event) => {
+                event.stopPropagation();
+                onCancelAlert(request);
+              }}
+              title="Cancel your urgent alert"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-[11px] font-bold text-rose-700 transition-colors hover:bg-rose-100 sm:py-1.5"
+            >
+              <XCircle className="h-3.5 w-3.5" />
+              Cancel alert
+            </button>
+          </div>
         ) : isRequester ? (
-          <span className="text-xs font-bold text-spider-muted flex items-center gap-1 group-hover:text-spider-text transition-colors">
+          <span className="text-xs font-bold text-spider-muted flex items-center gap-1 group-hover:text-spider-text transition-colors sm:ml-auto">
             Manage <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </span>
         ) : request.status === 'Open' ? (
@@ -198,13 +220,13 @@ export const RequestCard: React.FC<RequestCardProps> = ({
               onOfferHelp(request);
             }}
             title="Send an offer to help"
-            className="btn-primary min-h-10 py-2 px-3.5 text-xs font-bold sm:py-1.5"
+            className="btn-primary min-h-10 py-2 px-3.5 text-xs font-bold sm:ml-auto sm:py-1.5"
           >
             <Zap className="w-3.5 h-3.5 stroke-[2.5]" />
             Offer Help
           </button>
         ) : (
-          <span className="text-xs font-medium text-spider-muted flex items-center gap-1">
+          <span className="text-xs font-medium text-spider-muted flex items-center gap-1 sm:ml-auto">
             View <ArrowRight className="w-3 h-3" />
           </span>
         )}

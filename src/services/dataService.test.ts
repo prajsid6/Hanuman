@@ -268,6 +268,19 @@ describe('Spider DataService & Marketplace Logic', () => {
     })).rejects.toThrow('expired');
   });
 
+  it('allows the requester to cancel their urgent request', async () => {
+    const request = await DataService.createRequest(testProfiles[0].id, {
+      description: 'Need urgent help with a flat tyre',
+      is_emergency: true,
+      expires_at: new Date(Date.now() + 3 * 60 * 1000).toISOString()
+    });
+
+    await DataService.updateRequestStatus(request.id, 'Cancelled');
+
+    const updated = (await DataService.getRequests()).find((item) => item.id === request.id);
+    expect(updated?.status).toBe('Cancelled');
+  });
+
   it('accepts one offer, declines competitors, and unlocks username-based contact', async () => {
     const request = await DataService.createRequest(testProfiles[0].id, {
       description: 'Need math tutoring on calculus for college midterm',

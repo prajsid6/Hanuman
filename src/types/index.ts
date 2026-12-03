@@ -1,4 +1,4 @@
-export type RequestStatus = 'Open' | 'Connected' | 'Completed';
+export type RequestStatus = 'Open' | 'Connected' | 'Completed' | 'Cancelled';
 export type OfferStatus = 'Pending' | 'Accepted' | 'Declined';
 export type ConnectionMode = 'virtual' | 'in_person';
 

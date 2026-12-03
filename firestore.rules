@@ -117,6 +117,14 @@ service cloud.firestore {
           )
           ||
           (
+            resource.data.requester_id == request.auth.uid
+            && resource.data.is_emergency == true
+            && resource.data.status == 'Open'
+            && request.resource.data.status == 'Cancelled'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          )
+          ||
+          (
             resource.data.status == 'Open'
             && request.resource.data.status == 'Open'
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['offers_count'])
